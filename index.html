@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Circular QR code generator</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<main class="page">
+  <h1>Circular QR code generator</h1>
+  <p class="lede">Enter a URL or text, tweak the look, and download a scannable circular QR badge. Runs entirely in your browser &mdash; nothing is uploaded anywhere.</p>
+
+  <div class="layout">
+    <form class="controls" id="controls">
+      <label for="qr-text">URL or text</label>
+      <input id="qr-text" type="text" value="https://example.com" autocomplete="off">
+      <p class="error" id="qr-error" hidden></p>
+
+      <label for="dot-color">Dot color</label>
+      <input id="dot-color" type="color" value="#0b4f6c">
+
+      <label for="bg-color">Background color</label>
+      <input id="bg-color" type="color" value="#ffffff">
+
+      <label for="border-color">Border color</label>
+      <input id="border-color" type="color" value="#0b4f6c">
+
+      <label for="border-width">Border width <span class="out" id="border-out">3%</span></label>
+      <input id="border-width" type="range" min="0" max="8" value="3" step="0.5">
+
+      <label for="square-size">QR square size <span class="out" id="square-out">70%</span></label>
+      <input id="square-size" type="range" min="50" max="85" value="70" step="1">
+
+      <label for="dot-density">Corona dot density <span class="out" id="density-out">25%</span></label>
+      <input id="dot-density" type="range" min="0" max="45" value="25" step="1">
+
+      <label for="ec-level">Error correction</label>
+      <select id="ec-level">
+        <option value="L">L &mdash; low</option>
+        <option value="M" selected>M &mdash; medium</option>
+        <option value="Q">Q &mdash; quartile</option>
+        <option value="H">H &mdash; high</option>
+      </select>
+
+      <label for="export-size">Export size (px)</label>
+      <input id="export-size" type="number" min="256" max="4096" step="1" value="1024">
+
+      <div class="button-row">
+        <button type="button" id="download-png">Download PNG</button>
+        <button type="button" id="download-svg">Download SVG</button>
+      </div>
+    </form>
+
+    <div class="preview">
+      <canvas id="qr-canvas" width="1024" height="1024"></canvas>
+    </div>
+  </div>
+</main>
+
+<script src="vendor/qrcode-generator.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
